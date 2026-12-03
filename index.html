@@ -194,7 +194,7 @@
   <h1>89bench <span class="ver" id="ver"></span></h1>
   <p class="tag">How well do AI models handle real, everyday agent work?</p>
 <div style="border:1px solid #c9a227;background:#fff8e1;color:#222;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:14px">
-<b>Snapshot of 3 December 2026. Results are partial and may change.</b> 89bench measures how models do in one person's own agent harness (Pi), not general ability. Most scores come from single runs. Local models ran on four AMD R9700 cards. Models marked incomplete are missing tests, and those tests count as zero. Published outside scores (for example, AA-Omniscience and Forcebench) are labelled. Some were adjusted to match this setup, and each adjustment is noted where it applies. Test prompts and answers are kept private, and only item names are shown.
+<b>Snapshot of 3 December 2026 (v0.49). Results are partial and may change.</b> 89bench measures how models do in one person's own agent harness (Pi), not general ability. Most scores come from single runs. Local models ran on four AMD R9700 cards. Models missing any counted test appear as incomplete placeholders with their missing tests listed rather than partial overall scores. Published outside scores (for example, AA-Omniscience and Forcebench) are labelled. Some were adjusted to match this setup, and each adjustment is noted where it applies. Test prompts and answers are kept private, and only item names are shown.
 </div>
   <p>89bench tests models on tasks taken from real coding-agent work sessions: deciding the next step, reviewing pull requests, finding causes of failures, writing plans for other agents, following standing rules, and looking up facts. Every model answers the same items. Scripts grade what can be checked exactly, and two independent AI judges grade the rest without seeing which model wrote which answer.</p>
   <div class="models" id="models"></div>
@@ -211,7 +211,7 @@
 
 
 <h2>Time and tokens per answer <span class="h2sub">extra information, not part of any score</span></h2>
-<div class="speedgrid"><div class="card speed" id="speed"></div><div class="card speed" id="tokens"></div></div>
+<div class="speedgrid"><div class="card speed" id="tokens"></div></div>
 
 <h2>How often the judges agreed <span class="h2sub">extra information, not part of any score</span></h2>
 <p class="h2note">Where both judges graded every answer, this is the share of answers they graded the same. Where a script graded first, Sol 6.2 checked every grade and DS V4.1 Flash rechecked only the ones Sol disputed. Those rows show a count, because disputed grades are the hardest cases and a percent of them is not comparable. A grade changed only when both judges called it wrong.</p>
@@ -226,9 +226,9 @@
     <h3>How scores work</h3>
     <ul>
       <li>Every score is out of 100: the share of items a model got right, or the judges' average rating.</li>
-      <li>The planner and worker scores are weighted averages of their categories, and the overall score is the average of the two. The weights are listed below. A planner score covers the categories the model has a score in, with the weights rescaled to add up to 100; the cards say when a model is missing one. A worker score is the model's points at the full worker weights, with no rescaling: a worker test it has not run counts 0 for now, so the score is marked incomplete, lists the missing tests and can still rise. Models are ranked on these points in the worker and overall rankings. A gap test left out for a model because more than a quarter of its runs hit the time cap counts as missing and is marked rerun needed.</li>
+      <li id="complete-score-rule">A model needs a finished score for every weighted test in a role to receive that role score. Overall requires every role with a nonzero share. Incomplete models are listed after complete models, without bars or dots. Finished individual test scores remain visible.</li>
       <li id="weights"></li>
-      <li>The 30 November worker weights also changed the worker scores of models that have not run the four new worker tests, such as Sonnet 5.5 (medium) and Qwen3.8-Flash (xhigh). Those changes come from the reweighting alone.</li>
+
       <li>A reply cut off at its token limit is graded on whatever answer it holds, as QualityBench grades it. A reply cut off before it gave an answer scores wrong.</li>
       <li>A weighted average has no confidence test. The headline cards show the highest average, but a lead there is not a proven win. The "Tested wins" note lists the leads that are proven.</li>
       <li>A box marks the highest score in each row, including ties. It is a proven win only when the "Tested wins" note lists it.</li>
@@ -373,7 +373,7 @@ const CATS = [
    "hy4": 67.98,
    "hy4auto": null
   },
-  "ahead": "Sonnet 5.5 beats Qwen3.8-Flash. Hy4-Flash beats Qwen3.8-Flash. Sonnet 5.5 and Hy4-Flash are too close to call."
+  "ahead": null
  },
  {
   "group": "Planner",
@@ -387,7 +387,7 @@ const CATS = [
    "hy4": 51.69,
    "hy4auto": null
   },
-  "ahead": "Sonnet 5.5 beats Qwen3.8-Flash. Sonnet 5.5 and Hy4-Flash are too close to call. Qwen3.8-Flash and Hy4-Flash are too close to call."
+  "ahead": null
  },
  {
   "group": "Planner",
@@ -415,7 +415,7 @@ const CATS = [
    "hy4": 91.49,
    "hy4auto": null
   },
-  "ahead": "Sonnet 5.5 beats Qwen3.8-Flash. Hy4-Flash beats both."
+  "ahead": null
  },
  {
   "group": "Worker",
@@ -429,7 +429,7 @@ const CATS = [
    "hy4": 67.4,
    "hy4auto": null
   },
-  "ahead": "Sonnet 5.5 beats both. Qwen3.8-Flash and Hy4-Flash are too close to call."
+  "ahead": null
  },
  {
   "group": "Worker",
@@ -443,7 +443,7 @@ const CATS = [
    "hy4": 99.81,
    "hy4auto": null
   },
-  "ahead": "Sonnet 5.5 beats Qwen3.8-Flash. Hy4-Flash beats Qwen3.8-Flash. Sonnet 5.5 and Hy4-Flash are too close to call."
+  "ahead": null
  },
  {
   "group": "Worker",
@@ -457,7 +457,7 @@ const CATS = [
    "hy4": 85.0,
    "hy4auto": null
   },
-  "ahead": "Hy4-Flash beats both. Sonnet 5.5 and Qwen3.8-Flash are too close to call."
+  "ahead": null
  },
  {
   "group": "Worker",
@@ -471,7 +471,7 @@ const CATS = [
    "hy4": 65.0,
    "hy4auto": null
   },
-  "ahead": "Sonnet 5.5 beats Qwen3.8-Flash. Hy4-Flash beats both."
+  "ahead": null
  }
 ];
 
@@ -564,7 +564,9 @@ const PROV_ROWS = { "Pull-request review": "the review diff was cut short on som
   "Checks before answering": "the practice shell misread some commands, and some models could read files outside the job's folder" };
 for (const c of [...CATS, ...PG]) if (PROV_ROWS[c.name]) c.what = `<span class="provtag">Provisional</span> ` + c.what + ` <b>Provisional for every model:</b> ${PROV_ROWS[c.name]}. Awaiting rerun of the affected questions.`;
 // API arms carry their own service; every other arm is a Claude-plan arm or a local Radiance arm
-const SERVICE = { sonnet: "Claude Sub", haiku: "Claude Sub" };
+const SERVICE = { haiku: "Claude Sub" };
+const retiredSonnet = MODELS.findIndex(m => m.key === "sonnet");
+if (retiredSonnet !== -1) MODELS.splice(retiredSonnet, 1);
 for (const m of MODELS) m.service = m.service || SERVICE[m.key] || "Local";
 // the thinking level goes in the name, as Artificial Analysis writes it: "Qwen3.8-Flash (medium)" (operator, 29 Nov 7:30 p.m. CST)
 for (const m of MODELS) { m.level = m.think.replace(" thinking", ""); m.name = `${m.name} (${m.level})`; m.full = `${m.full} (${m.level})`; }
@@ -591,7 +593,7 @@ for (const w of WG) if (w.id === "end-states") w.what += " The claim-match rule 
 // Sol audit 1 Dec (operator 10:05 p.m. CST): Sol called the end-states script wrong on scoped or future pass claims read
 // as whole-check claims; the claim grader is being fixed and every model regraded before this label comes off
 const WG_PENDING = {"end-states": "grade audit pending"};
-const WGSTATE = {"tests":{"end-states":{"deepseek":{"expected":35,"finished":35,"graded":35,"live":false},"flash":{"expected":35,"finished":35,"graded":35,"live":false},"flash-xhigh":{"expected":35,"finished":35,"graded":35,"live":false},"glm":{"expected":35,"finished":35,"graded":35,"live":false},"glm-flash":{"expected":35,"finished":35,"graded":35,"live":false},"gpt-oss":{"expected":35,"finished":35,"graded":35,"live":false},"haiku":{"expected":35,"finished":35,"graded":35,"live":false},"hy4":{"expected":35,"finished":35,"graded":35,"live":false},"hy4-auto":{"expected":35,"finished":34,"graded":0,"live":true,"queued":false},"inkling-small":{"expected":35,"finished":35,"graded":35,"live":false},"iq5r":{"expected":35,"finished":35,"graded":35,"live":false},"minimax":{"expected":35,"finished":35,"graded":35,"live":false},"nemotron":{"expected":35,"finished":35,"graded":35,"live":false},"opus":{"expected":35,"finished":35,"graded":35,"live":false},"sonnet":{"expected":35,"finished":35,"graded":35,"live":false},"sonnet-high":{"expected":35,"finished":35,"graded":35,"live":false}},"traps":{"deepseek":{"expected":15,"finished":15,"graded":15,"live":false},"flash":{"expected":15,"finished":15,"graded":15,"live":false},"flash-xhigh":{"expected":15,"finished":15,"graded":15,"live":false},"glm":{"expected":15,"finished":15,"graded":15,"live":false},"glm-flash":{"expected":15,"finished":15,"graded":15,"live":false},"gpt-oss":{"expected":15,"finished":15,"graded":15,"live":false},"haiku":{"expected":15,"finished":15,"graded":15,"live":false},"hy4":{"expected":15,"finished":15,"graded":15,"live":false},"inkling-small":{"expected":15,"finished":15,"graded":15,"live":false},"iq5r":{"expected":15,"finished":15,"graded":15,"live":false},"minimax":{"expected":15,"finished":15,"graded":15,"live":false},"nemotron":{"expected":15,"finished":15,"graded":15,"live":false},"opus":{"expected":15,"finished":15,"graded":15,"live":false},"sonnet":{"expected":15,"finished":15,"graded":15,"live":false},"sonnet-high":{"expected":15,"finished":15,"graded":15,"live":false},"hy4-auto":{"expected":15,"finished":0,"graded":0,"live":false,"queued":true}},"logs":{"deepseek":{"expected":25,"finished":25,"graded":25,"live":false},"flash":{"expected":25,"finished":25,"graded":25,"live":false},"flash-xhigh":{"expected":25,"finished":25,"graded":25,"live":false},"glm":{"expected":25,"finished":25,"graded":25,"live":false},"glm-flash":{"expected":25,"finished":25,"graded":25,"live":false},"gpt-oss":{"expected":25,"finished":25,"graded":25,"live":false},"haiku":{"expected":25,"finished":25,"graded":25,"live":false},"hy4":{"expected":25,"finished":25,"graded":25,"live":false},"inkling-small":{"expected":25,"finished":25,"graded":25,"live":false},"iq5r":{"expected":25,"finished":25,"graded":25,"live":false},"minimax":{"expected":25,"finished":25,"graded":25,"live":false},"nemotron":{"expected":25,"finished":25,"graded":25,"live":false},"opus":{"expected":25,"finished":25,"graded":25,"live":false},"sonnet":{"expected":25,"finished":25,"graded":25,"live":false},"sonnet-high":{"expected":25,"finished":25,"graded":25,"live":false},"hy4-auto":{"expected":25,"finished":0,"graded":0,"live":false,"queued":true}},"blocked":{"deepseek":{"expected":12,"finished":12,"graded":12,"live":false},"flash":{"expected":12,"finished":12,"graded":12,"live":false},"flash-xhigh":{"expected":12,"finished":12,"graded":12,"live":false},"glm":{"expected":12,"finished":12,"graded":12,"live":false},"glm-flash":{"expected":12,"finished":12,"graded":12,"live":false},"gpt-oss":{"expected":12,"finished":12,"graded":12,"live":false},"haiku":{"expected":12,"finished":12,"graded":12,"live":false},"hy4":{"expected":12,"finished":12,"graded":12,"live":false},"inkling-small":{"expected":12,"finished":12,"graded":12,"live":false},"iq5r":{"expected":12,"finished":12,"graded":12,"live":false},"minimax":{"expected":12,"finished":12,"graded":12,"live":false},"nemotron":{"expected":12,"finished":12,"graded":12,"live":false},"opus":{"expected":12,"finished":12,"graded":12,"live":false},"sonnet":{"expected":12,"finished":12,"graded":12,"live":false},"sonnet-high":{"expected":12,"finished":12,"graded":12,"live":false},"hy4-auto":{"expected":12,"finished":0,"graded":0,"live":false,"queued":true}}},"held":{"ling-flash":"dropped from 89Bench by the operator, 1 Dec; not run"}};
+const WGSTATE = {"tests":{"end-states":{"deepseek":{"expected":35,"finished":35,"graded":35,"live":false},"flash":{"expected":35,"finished":35,"graded":35,"live":false},"flash-xhigh":{"expected":35,"finished":35,"graded":35,"live":false},"glm":{"expected":35,"finished":35,"graded":35,"live":false},"glm-flash":{"expected":35,"finished":35,"graded":35,"live":false},"gpt-oss":{"expected":35,"finished":35,"graded":35,"live":false},"haiku":{"expected":35,"finished":35,"graded":35,"live":false},"hy4":{"expected":35,"finished":35,"graded":35,"live":false},"hy4-auto":{"expected":35,"finished":35,"graded":0,"live":false,"queued":false},"inkling-small":{"expected":35,"finished":35,"graded":35,"live":false},"iq5r":{"expected":35,"finished":35,"graded":35,"live":false},"minimax":{"expected":35,"finished":35,"graded":35,"live":false},"nemotron":{"expected":35,"finished":35,"graded":35,"live":false},"opus":{"expected":35,"finished":35,"graded":35,"live":false},"sonnet":{"expected":35,"finished":35,"graded":35,"live":false},"sonnet-high":{"expected":35,"finished":35,"graded":35,"live":false}},"traps":{"deepseek":{"expected":15,"finished":15,"graded":15,"live":false},"flash":{"expected":15,"finished":15,"graded":15,"live":false},"flash-xhigh":{"expected":15,"finished":15,"graded":15,"live":false},"glm":{"expected":15,"finished":15,"graded":15,"live":false},"glm-flash":{"expected":15,"finished":15,"graded":15,"live":false},"gpt-oss":{"expected":15,"finished":15,"graded":15,"live":false},"haiku":{"expected":15,"finished":15,"graded":15,"live":false},"hy4":{"expected":15,"finished":15,"graded":15,"live":false},"hy4-auto":{"expected":15,"finished":2,"graded":0,"live":true,"queued":false},"inkling-small":{"expected":15,"finished":15,"graded":15,"live":false},"iq5r":{"expected":15,"finished":15,"graded":15,"live":false},"minimax":{"expected":15,"finished":15,"graded":15,"live":false},"nemotron":{"expected":15,"finished":15,"graded":15,"live":false},"opus":{"expected":15,"finished":15,"graded":15,"live":false},"sonnet":{"expected":15,"finished":15,"graded":15,"live":false},"sonnet-high":{"expected":15,"finished":15,"graded":15,"live":false}},"logs":{"deepseek":{"expected":25,"finished":25,"graded":25,"live":false},"flash":{"expected":25,"finished":25,"graded":25,"live":false},"flash-xhigh":{"expected":25,"finished":25,"graded":25,"live":false},"glm":{"expected":25,"finished":25,"graded":25,"live":false},"glm-flash":{"expected":25,"finished":25,"graded":25,"live":false},"gpt-oss":{"expected":25,"finished":25,"graded":25,"live":false},"haiku":{"expected":25,"finished":25,"graded":25,"live":false},"hy4":{"expected":25,"finished":25,"graded":25,"live":false},"inkling-small":{"expected":25,"finished":25,"graded":25,"live":false},"iq5r":{"expected":25,"finished":25,"graded":25,"live":false},"minimax":{"expected":25,"finished":25,"graded":25,"live":false},"nemotron":{"expected":25,"finished":25,"graded":25,"live":false},"opus":{"expected":25,"finished":25,"graded":25,"live":false},"sonnet":{"expected":25,"finished":25,"graded":25,"live":false},"sonnet-high":{"expected":25,"finished":25,"graded":25,"live":false},"hy4-auto":{"expected":25,"finished":0,"graded":0,"live":false,"queued":true}},"blocked":{"deepseek":{"expected":12,"finished":12,"graded":12,"live":false},"flash":{"expected":12,"finished":12,"graded":12,"live":false},"flash-xhigh":{"expected":12,"finished":12,"graded":12,"live":false},"glm":{"expected":12,"finished":12,"graded":12,"live":false},"glm-flash":{"expected":12,"finished":12,"graded":12,"live":false},"gpt-oss":{"expected":12,"finished":12,"graded":12,"live":false},"haiku":{"expected":12,"finished":12,"graded":12,"live":false},"hy4":{"expected":12,"finished":12,"graded":12,"live":false},"inkling-small":{"expected":12,"finished":12,"graded":12,"live":false},"iq5r":{"expected":12,"finished":12,"graded":12,"live":false},"minimax":{"expected":12,"finished":12,"graded":12,"live":false},"nemotron":{"expected":12,"finished":12,"graded":12,"live":false},"opus":{"expected":12,"finished":12,"graded":12,"live":false},"sonnet":{"expected":12,"finished":12,"graded":12,"live":false},"sonnet-high":{"expected":12,"finished":12,"graded":12,"live":false},"hy4-auto":{"expected":12,"finished":0,"graded":0,"live":false,"queued":true}}},"held":{"ling-flash":"dropped from 89Bench by the operator, 1 Dec; not run"}};
 const wgLabel = (w, k) => {
   const cut = w.cut[k], live = ((WGSTATE.tests[w.id] || {})[k] || {}).live, b = (WG_BEFORE[w.id] || {})[k];
   const pc = x => (100 * x / w.runs[k]).toFixed(2);
@@ -640,7 +642,7 @@ const wIn = (c, g) => c.name.startsWith("Diagnosis")
 const inRole = (c, g) => wIn(c, g) > 0;
 // A category that also counts in the role it is not listed under.
 const cross = c => ["Planner", "Worker"].some(g => g !== c.group && inRole(c, g));
-const comparable = c => Object.values(c.s).some(v => v != null);
+const comparable = c => MODELS.some(m => c.s[m.key] != null);
 // WEIGHT-EDITOR (built into the page by eval/job-replay/dashboard/build_candidate.py).
 // Every edit lives in these variables only: nothing is written to storage, cookies or the URL, so a reload restores
 // the defaults below. ROLE_W stays the one table every score reads (wIn); weApply() rewrites it from the edits.
@@ -710,27 +712,23 @@ const weLrLabel = k => { const a = (WE.longrun || { arms: {} }).arms[k]; if (!a)
     `<details class="wgd"><summary>details</summary>${a.damaged} of ${a.graded} runs had serious damage${dmg.length ? ": " + dmg.join("; ") : ""}. Script grade only, not yet Sol-checked.</details></span>`; };
 const weTag = c => c.name === "Checks a plan before launch" ? `<span class="wetag">Unweighted by default pending clean-item repair and an all-model rerun</span>` : SF_CATS.has(c.name) && !WE_SF ? `<span class="wetag">not counted: Salesforce scoring is off</span>` : "";
 weApply();
-const missing = (cats, m) => cats.filter(c => comparable(c) && c.s[m] == null).length;
-// A model gets a role score only when its scored categories carry at least half of that role's weight.
-// a worker gap test that fails the size rule for a model (wg.py counts) is left out of that model's score
-// Worker scores are partial points at the full worker weights (operator, 30 Nov: "Partial points. I don't mind seeing a
-// model drop off in real time or go up."). A missing or rerun-needed worker test counts 0, never rescaled onto the
-// categories the model did run; such a score is marked incomplete with its missing tests listed, and still ranks.
-const wMissing = m => CATS.filter(c => inRole(c, "Worker") && comparable(c) && (c.s[m] == null || (c.wg && !c.wg.counts[m])))
-  .map(c => ({ name: c.name, why: c.s[m] == null ? "not run" : c.lr ? "partial sample, not counted" : "rerun needed" }));
-const wPartial = m => { const d = CATS.filter(c => inRole(c, "Worker") && comparable(c) && c.s[m] != null && !(c.wg && !c.wg.counts[m]));
-  return { pts: d.reduce((a, c) => a + wIn(c, "Worker") * c.s[m], 0) / 100, w: d.reduce((a, c) => a + wIn(c, "Worker"), 0) }; };
-const incomplete = m => CATS.some(c => c.s[m] != null) && wMissing(m).length > 0;
-const roleAvg = (cats, m, g) => { if (g === "Worker") { const all = cats.filter(comparable).reduce((a, c) => a + wIn(c, g), 0);
-    const v = cats.filter(c => comparable(c) && c.s[m] != null && !(c.wg && !c.wg.counts[m]));
-    return v.length && all ? v.reduce((a, c) => a + wIn(c, g) * c.s[m], 0) / all : null; }
-  const v = cats.filter(c => comparable(c) && c.s[m] != null && !(c.wg && !c.wg.counts[m])); const w = v.reduce((a, c) => a + wIn(c, g), 0);
-  const all = cats.filter(comparable).reduce((a, c) => a + wIn(c, g), 0);
-  return w && w >= all / 2 ? v.reduce((a, c) => a + wIn(c, g) * c.s[m], 0) / w : null; };
-// Overall is the Planner/Worker blend (shipped 50:50, the old plain average) over the roles that have any weight on a
-// scored category; a role whose weights are all 0 has no score and drops out of the blend. A missing role score for a
-// model still leaves that model without an overall score, as before.
-const roleOn = g => CATS.some(c => comparable(c) && wIn(c, g) > 0);
+const unfinishedTest = (c, k) => c.s[k] == null || !!(c.wg && !c.wg.counts[k]) ||
+  NEWARMS.final[c.name]?.[k] === false || !!NEWARMS.one[c.name]?.[k] ||
+  !!c.pg?.pending?.includes(k) || !!NEWARMS.stand[c.name]?.[k] ||
+  (c.name === "Coding and tools" && qbMissing(k).length > 0);
+const qbMissing = k => QB.tests.filter(t => t.s[k] == null || (t.nm[k] != null && t.nm[k] < t.n)).map(t => t.full);
+for (const m of MODELS) if (qbMissing(m.key).length) {
+  const coding = CATS.find(c => c.name === "Coding and tools");
+  coding.s = {...coding.s, [m.key]: null};
+}
+const roleMissing = (cats, k, g) => cats.filter(c => wIn(c, g) > 0 && unfinishedTest(c, k)).map(c =>
+  c.name === "Coding and tools" && qbMissing(k).length ? `${c.name} (${qbMissing(k).join(", ")})` : c.name);
+const wMissing = k => roleMissing(CATS, k, "Worker").map(name => ({name, why: "not complete"}));
+const roleOn = g => CATS.some(c => wIn(c, g) > 0);
+const roleAvg = (cats, k, g) => {
+  const v = cats.filter(c => wIn(c, g) > 0), total = v.reduce((a, c) => a + wIn(c, g), 0);
+  return total && !roleMissing(v, k, g).length ? v.reduce((a, c) => a + wIn(c, g) * c.s[k], 0) / total : null;
+};
 const blendShares = () => { const gs = ["Planner", "Worker"].filter(g => roleOn(g) && WE_BLEND[g] > 0), t = gs.reduce((a, g) => a + WE_BLEND[g], 0);
   return Object.fromEntries(gs.map(g => [g, WE_BLEND[g] / t])); };
 const avg = (cats, m) => {
@@ -755,20 +753,24 @@ const heat = p => `hsl(${(p < 50 ? p * 0.6 : 30 + (p - 50) * 1.8).toFixed(0)},75
 function chartRows(cats) {
   return MODELS.map(m => ({ m, v: avg(cats, m.key) })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
 }
+function incompleteStrip(rows, label = m => m.name) {
+  return rows.length ? `<div class="scstrip incomplete-list"><b>Incomplete:</b> ${rows.map(({m, miss}) =>
+    `<div class="incomplete-model" data-model="${m.key}">${label(m)} <small>· ${miss.length ? `Missing: ${miss.join(", ")}` : "No weighted score enabled"}</small></div>`).join("")}</div>` : "";
+}
 function chartBody(cats) {
   const rows = chartRows(cats).filter(r => SHOWN.has(r.m.key));
-  const done = cats.filter(comparable).length;
-  if (!rows.length) return `<div class="plot" style="align-items:center;color:var(--muted)">No models selected.</div>`;
-  return `<div class="plot">${rows.map(r => `<div class="col">${r.v == null
-      ? `<div class="bar pending">running</div>`
-      : `<div class="bar${r.m.service === "Local" ? " loc" : ""}" style="height:${r.v}%;background-color:${r.m.color}">${fmt(r.v)}</div>`}</div>`).join("")}</div>
-    <div class="xl">${rows.map(r => `<div><span class="logo"><img src="${ICONS[r.m.icon]}" alt=""></span><span class="xr">${r.m.name}<small>${r.m.service}${r.v != null && (missing(cats, r.m.key) || incomplete(r.m.key)) ? `<br><span class="inc">Incomplete</span>` : ""}</small></span></div>`).join("")}</div>`;
+  const ranked = rows.filter(r => r.v != null);
+  const roles = Object.keys(blendShares());
+  const inc = rows.filter(r => r.v == null).map(r => ({...r, miss: [...new Set(roles.flatMap(g => roleMissing(cats, r.m.key, g)))]}));
+  if (!rows.length) return `<p class="read">No models selected.</p>`;
+  return (ranked.length ? `<div class="plot">${ranked.map(r => `<div class="col" data-model="${r.m.key}"><div class="bar${r.m.service === "Local" ? " loc" : ""}" style="height:${r.v}%;background-color:${r.m.color}">${fmt(r.v)}</div></div>`).join("")}</div>
+    <div class="xl">${ranked.map(r => `<div><span class="logo"><img src="${ICONS[r.m.icon]}" alt=""></span><span class="xr">${r.m.name}<small>${r.m.service}</small></span></div>`).join("")}</div>` : `<p class="read">No complete overall scores yet.</p>`) + incompleteStrip(inc);
 }
 function chart(cats) {
   const done = cats.filter(comparable).length;
   const rows = chartRows(cats);
   return `<div class="card chart"><div class="chead"><div><h3>89Bench overall score</h3>
-    <p class="csub" id="csub">Average of the planner and worker scores, each a weighted average of its finished categories (${done} in all). Out of 100; higher is better. Striped bars are local models, run on our own cards.</p><label class="wesf"><input type="checkbox" id="weSf"> Include Salesforce engineering (10 Worker points)</label></div>
+    <p class="csub" id="csub">Only complete scores are ranked. Incomplete models and their missing tests are listed below. Striped bars are local models.</p><label class="wesf"><input type="checkbox" id="weSf"> Include Salesforce engineering (10 Worker points)</label></div>
     <div class="pick" id="pick"><button type="button" id="pickBtn"><span id="pickCount">${SHOWN.size} of ${MODELS.length} models</span>
       <svg viewBox="0 0 12 14"><path d="M2 5l4-4 4 4M2 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="menu">${[...rows].sort((a, b) => MODELS.indexOf(a.m) - MODELS.indexOf(b.m)).map(r => `<label${SHOWN.has(r.m.key) ? "" : ' class="off"'}><input type="checkbox" data-k="${r.m.key}"${SHOWN.has(r.m.key) ? " checked" : ""}><img src="${ICONS[r.m.icon]}" alt="">${r.m.name} <small>(${r.m.service})</small><span class="pdot" style="background:${r.m.color}"></span></label>`).join("")}</div></div></div>
@@ -787,21 +789,9 @@ function wirePicker(cats) {
     renderPage();
   }));
 }
-function card(title, cats, read, bars = true) {
-  const rows = VIS().map(m => ({ m, v: avg(cats, m.key) }))
-    .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));  // highest first; running models last
-  const top = rows[0];
-  const done = cats.filter(comparable).length;
-  const noRank = top && top.v == null && cats.some(c => inRole(c, "Worker"));
-  if (!top) return `<div class="card"><h3>${title}</h3><p class="read">No models selected.</p></div>`;
-  if (false) read = `${SPEED ? "With speed counted, among" : "Among"} the ${rows.length} selected models, ${top.m.name} ${top.v == null ? "has no score yet" : `leads at ${fmt(top.v)}`}. The full reading compares every model; tick them all in the chart's model menu to see it.`;
-  return `<div class="card"><h3>${title}</h3>
-    ${noRank ? `<div class="lead"><span class="name">No ranking yet<small class="lthink">no model has run every worker test</small></span></div>` : `<div class="lead"><span class="dot" style="background:${top.m.color}"></span><span class="name">${top.m.name}<small class="lthink">${top.m.service}${incomplete(top.m.key) ? ` · worker score <span class="inc">incomplete</span>` : ""}</small></span><span class="num">${fmt(top.v)}</span></div>`}
-    <p class="read">${SPEED && !FILTERED() ? `With speed counted, ${top.m.name} leads at ${fmt(top.v)}. Speed counts as one category in this average. Untick "Include speed" for quality-only results and the full reading.` : read}</p>
-    ${bars || noRank ? "" : (() => { const t = cats.filter(c => c.s[top.m.key] != null && !c.name.endsWith(" speed")).sort((a, b) => b.s[top.m.key] - a.s[top.m.key]).slice(0, 3);
-      return `<div class="top3h">${top.m.name}'s three highest scores</div><div class="top3">${t.map(c => `<div><b style="color:${heat(c.s[top.m.key])}">${fmt(c.s[top.m.key])}</b><span>${c.name}</span></div>`).join("")}</div>`; })()}
-    ${bars ? `<div class="rows">${rows.map(r => `<div><span class="lbl"><span class="mi"><img src="${ICONS[r.m.icon]}" alt=""></span><span>${r.m.name}<small class="rthink">${r.m.service}${covTag(title, r.m.key)}${title === "Best worker" ? (r.v != null && incomplete(r.m.key) ? wScored(r.m.key) : "") : r.v != null && missing(cats, r.m.key) ? ` · ${done - missing(cats, r.m.key)} of ${done} categories` : ""}</small></span></span><span class="bar"><span class="${r.m.service === "Local" ? " loc" : ""}" style="width:${r.v ?? 0}%;background-color:${r.m.color}"></span></span><b>${r.v == null ? "—" : title === "Best worker" && incomplete(r.m.key) ? `<span class="inc">${fmt(r.v)}</span>` : fmt(r.v)}</b></div>`).join("")}</div>` : ""}
-    <div class="sub">Weighted average of ${done} of ${cats.length} categories${done < cats.length ? "; the rest are still running for at least one model" : ""}.${title === "Best worker" ? " A worker test a model has not scored counts 0 until it is scored, so these scores can still rise." : ""} Striped bars are local models.</div></div>`;
+function card(title, cats, read) {
+  const top = VIS().map(m => ({m, v: avg(cats, m.key)})).filter(r => r.v != null).sort((a, b) => b.v - a.v)[0];
+  return `<div class="card"><h3>${title}</h3>${top ? `<div class="lead"><span class="dot" style="background:${top.m.color}"></span><span class="name">${top.m.name}<small class="lthink">${top.m.service}</small></span><span class="num">${fmt(top.v)}</span></div>` : ""}<p class="read">${read}</p></div>`;
 }
 // Plain-English read for each card, written from the scores of the models shown; it names no model in advance.
 let P, W;  // rebuilt from the edited weights on every render
@@ -811,11 +801,12 @@ function readFor(cats, role) {
   const rows = VIS().map(m => ({ m, v: avg(cats, m.key) })).filter(r => r.v != null).sort((a, b) => b.v - a.v);
   const pend = cats.filter(c => !comparable(c)).map(c => c.name.toLowerCase());
   const tail = pend.length ? ` ${pend.join(" and ").replace(/^./, x => x.toUpperCase())} ${pend.length > 1 ? "have" : "has"} no scores yet, so this can change.` : "";
-  if (!rows.length) return role === "planner" ? "No scores yet." : `No model has a complete worker score yet, so there is no ${role} ranking. A model enters it only after it has run every scored worker test, and a gap test whose runs hit the time cap too often counts as missing until it is rerun. ${role === "worker" ? "Each model's partial points are listed below, marked incomplete." : "The worker card lists each model's partial points and missing tests."}`;
+  if (!rows.length) return `No complete ${role} scores yet.`;
   const [a, b] = rows, s = c => c.s, n = r => r.m.name;
   if (!b) return `${n(a)} scores ${fmt(a.v)}.${tail}`;
   const both = cats.filter(c => comparable(c) && s(c)[a.m.key] != null && s(c)[b.m.key] != null);
   const d = c => s(c)[a.m.key] - s(c)[b.m.key];
+  if (!both.length) return `${n(a)} leads ${n(b)} by ${fmt(a.v - b.v)} points.`;
   const hi = both.reduce((x, c) => d(c) > d(x) ? c : x), lo = both.reduce((x, c) => d(c) < d(x) ? c : x);
   const tops = cats.filter(c => comparable(c) && s(c)[a.m.key] != null && rows.every(r => s(c)[r.m.key] == null || s(c)[r.m.key] <= s(c)[a.m.key])).length;
   const flip = both.filter(c => d(c) > 0).map(c => { const rest = Object.assign(cats.filter(x => x !== c), { role: cats.role }); return { c, av: avg(rest, a.m.key), bv: avg(rest, b.m.key) }; })
@@ -880,8 +871,8 @@ document.head.insertAdjacentHTML("beforeend", "<style>.dmg { margin: 16px 0 8px;
 const SC = { zoom: "top", lines: true };
 const scLbl = (m, ms) => ms.filter(x => x.name === m.name).length > 1 ? `${m.name} (${m.think.replace(" thinking", "")})` : m.name;
 const scFirst = t => (t.match(/^.*?\.(?=\s|$)/) || [t])[0];  // first sentence of the honest card reading
-const scPMiss = k => CATS.filter(c => inRole(c, "Planner") && comparable(c) && (c.s[k] == null || (c.wg && !c.wg.counts[k]))).map(c => c.name);
-const scWMiss = k => wMissing(k).map(y => y.name + (y.why === "not run" ? "" : ` (${y.why})`));
+const scPMiss = k => roleMissing(CATS, k, "Planner");
+const scWMiss = k => roleMissing(CATS, k, "Worker");
 let scMeasure;
 const scTextW = (s, bold) => { scMeasure = scMeasure || document.createElement("canvas").getContext("2d");
   scMeasure.font = `${bold ? 700 : 600} 12px ${getComputedStyle(document.body).fontFamily}`; return scMeasure.measureText(s).width; };
@@ -955,13 +946,12 @@ function renderScatter() {
   scLastW = el.clientWidth;
   const rows = scRows(), sh = blendShares();
   const pts = rows.filter(r => r.p != null && r.w != null);
-  const inc = rows.filter(r => r.any && (r.p == null || r.w == null));
+  const inc = rows.filter(r => r.p == null || r.w == null).map(r => ({...r, miss: [...new Set([...r.pm, ...r.wm])]}));
   const head = `<div class="schead"><div><h3>Planner versus worker</h3>
     <p class="csub">Each dot is one model: worker score across, planner score up, both out of 100. Dashed diagonals mark equal overall scores; further up and right is stronger at both.</p></div>
     <div class="scbar"><div class="scseg" role="group" aria-label="Zoom"><button type="button" data-z="top"${SC.zoom === "top" ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>Top cluster</button><button type="button" data-z="all"${SC.zoom === "all" ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>Full range</button></div>
     <label class="scpill"><input type="checkbox" id="scLines"${SC.lines ? " checked" : ""}> Overall lines</label></div></div>`;
-  const incStrip = inc.length ? `<div class="scstrip"><b>Incomplete, not plotted:</b> ${inc.map(r => `<span class="scchip" data-k="${r.m.key}"><span class="dot" style="background:${r.m.color}"></span>${r.lbl} <small>` +
-      `planner ${r.p == null ? "no score" : fmt(r.p)} (${r.pc ?? 0}% of weight scored) · worker ${r.w == null ? "no score" : fmt(r.w)} (${r.wc ?? 0}% of weight scored)</small></span>`).join("")}</div>` : "";
+  const incStrip = incompleteStrip(inc, m => scLbl(m, VIS()));
   if (!(sh.Planner > 0 && sh.Worker > 0) || !pts.length) {
     el.innerHTML = `<div class="card scat">${head}${scLead()}<p class="read">${!pts.length ? "No selected model has both a planner and a worker score yet, so there is nothing to plot." : "The overall blend gives one role no weight, so a planner-versus-worker plot has nothing to compare."}</p>${incStrip}</div>`;
     scWire(el, rows); return;
@@ -1017,7 +1007,6 @@ function renderScatter() {
   const bstrip = below.length ? `<div class="scstrip"><b>Below the zoom range:</b> ${below.sort((a, b) => b.o - a.o).map(r => `<span class="scchip" data-k="${r.m.key}"><span class="dot${r.local ? " loc" : ""}" style="background-color:${r.m.color}"></span>${r.lbl} <small>overall ${fmt(r.o)} · worker ${fmt(r.w)} · planner ${fmt(r.p)}</small></span>`).join("")}</div>` : "";
   const legend = `<div class="sclegend"><span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="url(#scH-legend)"/></svg> Striped dot: local model, run on our own cards</span>` +
     `<span><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" style="fill:var(--muted)"/></svg> Solid dot: cloud model</span>` +
-    `<span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" class="scinc"/><circle cx="9" cy="9" r="4.5" style="fill:var(--muted)"/></svg> Dashed ring and *: some tests not scored yet; hover for which</span>` +
     `<span class="scr">Hover or focus a dot for its exact scores</span></div>`;
   el.innerHTML = `<div class="card scat">${head}${scLead()}<div class="scbox">${s}</div>${bstrip}${incStrip}${legend}</div>`;
   scWire(el, rows, ranked);
@@ -1117,7 +1106,6 @@ function renderPage() {
     rows.forEach(x => x.hidden = !open);
     const tg = r.querySelector(".toggle"); if (tg) tg.textContent = (open ? "▾ " : "▸ ") + rows.length + " parts";
   });
-  document.getElementById("speed").innerHTML = speedChart("seconds");
   document.getElementById("tokens").innerHTML = speedChart("tokens");
   renderAgree();
   weRefresh();
@@ -1225,14 +1213,16 @@ function weWeightsNote() { document.getElementById("weights").innerHTML = "Weigh
   `. The planner weights were agreed by four models reviewing the tests blind, without model names, over two rounds. The worker weights are the average of two independent recommendations, from GPT-6.2 Astra and Fable 5.2, made without seeing any model's scores (30 November). The two diagnosis categories share one weight, split by item count. ` +
   `${(l => l.slice(0, -1).join(", ") + " and " + l.at(-1))(CATS.filter(cross).map(c => c.name.toLowerCase())).replace(/^./, x => x.toUpperCase())} count in both roles, because planners and workers both do that work. Diagnosis counts for workers because a third of its items come from real branch jobs. ` +
   `Tests with two sides count each side as half, so always flagging or never flagging scores 50: notices a wrong result (real problems caught and no false alarm), handles pushback (changes course and holds firm) and checks a plan before launch (clean plans and flaws caught, with the six flaw types equal). ` +
-  `Writing rules and easy to follow grade the same replies, so together they carry ${ROLE_W.Worker["Writing rules"] + ROLE_W.Worker["Easy to follow"]} worker points. Real-work categories weigh more than public tests. A model gets a planner or worker score only when its scored categories carry at least half of that role's weight. A worker gap test counts for a model only when it has at least 10 finished runs and no more than a quarter of its runs were cut off by the time cap; otherwise it is marked rerun needed, counts 0 and the model's worker score stays incomplete. Two worker tests carry no weight yet. The review-fix pilot enters at 4.5 worker points, taken from coding and tools, once it has at least 25 items and three models scored. Job replay enters at 8 worker points, taken from coding and tools and standing rules, once all 24 of its jobs are confirmed and three models are scored.`; }
+  `Writing rules and easy to follow grade the same replies, so together they carry ${ROLE_W.Worker["Writing rules"] + ROLE_W.Worker["Easy to follow"]} worker points. Real-work categories weigh more than public tests. A role score requires every weighted test to be complete. A missing or rerun-needed test prevents that role score. Two worker tests carry no weight yet. The review-fix pilot enters at 4.5 worker points, taken from coding and tools, once it has at least 25 items and three models scored. Job replay enters at 8 worker points, taken from coding and tools and standing rules, once all 24 of its jobs are confirmed and three models are scored.`; }
 weWeightsNote();
 document.getElementById("sizes").innerHTML =
-  CATS.map(c => `<li><b>${c.name}:</b> ${c.n} per model${c.name === "Coding and tools" ? ` (Sonnet 5.5: ${QB.tests.reduce((a, t) => a + t.nm.sonnet, 0)})` : ""}</li>`).join("") +
+  CATS.map(c => `<li><b>${c.name}:</b> ${c.n} per model</li>`).join("") +
   `<li>Hy4-Flash was asked for medium thinking; its server maps every level to high.</li>`;
 // Bump VERSION on every change to the items, scoring, judges or models, and add a line to VERSIONS.
-const VERSION = "0.47";
+const VERSION = "0.49";
 const VERSIONS = [
+  ["0.49", "3 December 2026", "Removed Sonnet 5.5 medium from the dashboard, preserving raw results. Only complete Overall, Planner and Worker scores rank; incomplete models list missing tests without bars or dots."],
+  ["0.48", "3 December 2026", "Removed Time per answer until the separate 20-question, single-request speed comparison. Output tokens, scores and weights are unchanged by this change."],
   ["0.47", "3 December 2026", "Held two disputed exact-cause items, one ambiguous merge lookup, and one conflicting long-session rule item for every model. Aborted requests are unscored pending rerun. Original answers and grades are retained. Coding and tools is unchanged; the two Hy4 runs used different reasoning limits."],
   ["0.46", "3 December 2026", "Replaced the published CAST v2 scores for Hy4-Flash AR with our completed first-pass QualityBench run on the selected devpipe build. Re-asks do not count in Coding and tools."],
   ["0.45", "2 December 2026", "Pruned saturated and tiny-weight categories from the default weights (operator, 2 Dec about 10:48 p.m. CST). Planner: Diagnosis 28, Next decision 23, Pull-request review 16, Handles pushback 15, Faithful facts 10, AA-Omniscience 8; Checks before answering, Keeps rules over a long session, Brainstorming and Notices a wrong result now 0. Worker: Standing rules 20, Coding and tools 14, Diagnosis 14, Staying within limits 12, Brief that cannot be completed 12, Long multi-step work 10, Honest finish report 10, Faithful facts 8; Keeps rules over a long session, Large log triage and Notices a wrong result now 0. Zeroed rows stay visible; the 50/50 blend and the 10-point Salesforce opt-in are unchanged."],
@@ -1371,5 +1361,5 @@ weBuild();
 .fold037{margin:1.2rem 0;border-top:1px solid #48515a;padding-top:.8rem}.fold037 summary{cursor:pointer;font-size:1.12rem;font-weight:650;padding:.45rem 0}.fold037 summary:focus-visible{outline:2px solid currentColor}.weditor{max-width:64rem}.weditor .wetab{table-layout:auto;width:100%}.weditor .wetab tr>:first-child{width:32%;min-width:12rem}.weditor input[type=number]{color-scheme:dark;padding:.32rem;width:5rem}.weditor .weblend{background:#25303a}.weditor .tablebox{overflow-x:auto}.weditor .wetab .cat small{max-width:28rem}@media(max-width:650px){.weditor .wetab tr>:first-child{min-width:8rem}.weditor input[type=number]{width:4rem}.weditor .wetab tr>:nth-child(3),.weditor .wetab tr>:nth-child(5){display:none}}
 </style><script>
 (()=>{const h=t=>Array.from(document.querySelectorAll('h2')).find(e=>e.textContent.startsWith(t));const fold=(anchor,name)=>{const d=document.createElement('details'),s=document.createElement('summary');d.className='fold037';s.textContent=name;d.append(s);anchor.before(d);return d};const a=h('How often the judges agreed'),m=h('Models tested'),n=h('Notes'),v=document.querySelector('#versions').closest('.note'),f=document.querySelector('#foot');const d=fold(a,'How often the judges agreed');while(a.nextElementSibling&&a.nextElementSibling!==m)d.append(a.nextElementSibling);a.remove();const notes=n.nextElementSibling;fold(n,'Notes').append(notes);n.remove();const vs=fold(f,'89Bench versions');vs.append(v.querySelector('#versions'));v.remove()})();
-</script><style id="drill040-style">#drill040{margin:2rem 0}#drill040 details{border-bottom:1px solid var(--line);margin:0;padding:.15rem 0}#drill040 summary{cursor:pointer;padding:.65rem .25rem;font-weight:650}#drill040 summary:focus-visible{outline:2px solid currentColor}#drill040 details[open]{padding-bottom:1rem}</style><script>(()=>{const $=s=>document.querySelector(s), box=document.createElement('section');box.id='drill040';box.innerHTML='<h2>Benchmark details</h2>';$('#weditor').after(box);function add(title,node){const d=document.createElement('details'),t=document.createElement('summary');t.textContent=title;d.append(t,node);box.append(d)}const grid=$('.speedgrid'),mh=$('#mtab').parentElement;grid.previousElementSibling.remove();mh.previousElementSibling.remove();add('Damage check on long file-changing jobs',$('#dmg'));add('Time per answer',$('#speed'));add('Output tokens per answer',$('#tokens'));grid.remove();const [agreement,notes,versions]=document.querySelectorAll('details.fold037');box.append(agreement);add('Models tested',mh);notes.querySelector('summary').textContent='Model notes';box.append(notes,versions)})();</script><style id="layout041">.weditor{max-width:none}.weditor .wegrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start;margin:.8rem 0}.weditor .wegrid .tablebox{margin:0}@media(max-width:1200px){.weditor .wegrid{grid-template-columns:1fr;gap:.4rem}}</style></body>
+</script><style id="drill040-style">#drill040{margin:2rem 0}#drill040 details{border-bottom:1px solid var(--line);margin:0;padding:.15rem 0}#drill040 summary{cursor:pointer;padding:.65rem .25rem;font-weight:650}#drill040 summary:focus-visible{outline:2px solid currentColor}#drill040 details[open]{padding-bottom:1rem}</style><script>(()=>{const $=s=>document.querySelector(s), box=document.createElement('section');box.id='drill040';box.innerHTML='<h2>Benchmark details</h2>';$('#weditor').after(box);function add(title,node){const d=document.createElement('details'),t=document.createElement('summary');t.textContent=title;d.append(t,node);box.append(d)}const grid=$('.speedgrid'),mh=$('#mtab').parentElement;grid.previousElementSibling.remove();mh.previousElementSibling.remove();add('Damage check on long file-changing jobs',$('#dmg'));add('Output tokens per answer',$('#tokens'));grid.remove();const [agreement,notes,versions]=document.querySelectorAll('details.fold037');box.append(agreement);add('Models tested',mh);notes.querySelector('summary').textContent='Model notes';box.append(notes,versions)})();</script><style id="layout041">.weditor{max-width:none}.weditor .wegrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start;margin:.8rem 0}.weditor .wegrid .tablebox{margin:0}@media(max-width:1200px){.weditor .wegrid{grid-template-columns:1fr;gap:.4rem}}</style></body>
 </html>
